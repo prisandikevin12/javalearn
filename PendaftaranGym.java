@@ -1,6 +1,34 @@
 import java.util.Scanner;
 
 public class PendaftaranGym {
+
+    // Fungsi mengembalikan nilai (returning value) dengan parameter
+    public static String getJenisMembership(int pilihan) {
+        switch (pilihan) {
+            case 1: return "Basic";
+            case 2: return "Standard";
+            case 3: return "Premium";
+            default: return null;
+        }
+    }
+
+    public static String getFasilitas(int pilihan) {
+        switch (pilihan) {
+            case 1: return "Alat gym";
+            case 2: return "Alat gym dan kelas fitness";
+            case 3: return "Alat gym, kelas fitness, dan personal trainer";
+            default: return "-";
+        }
+    }
+
+    // Fungsi void (non-returning value) dengan parameter
+    public static void tampilkanData(String nama, String jenisMembership, String fasilitas) {
+        System.out.println("\nPendaftaran berhasil!");
+        System.out.println("Nama: " + nama);
+        System.out.println("Membership: " + jenisMembership);
+        System.out.println("Fasilitas: " + fasilitas);
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         String ulang;
@@ -15,33 +43,12 @@ public class PendaftaranGym {
             int pilihan = input.nextInt();
             input.nextLine();
 
-            String jenisMembership = "";
-            String fasilitas = "";
-            boolean valid = true;
-
-            switch (pilihan) {
-                case 1:
-                    jenisMembership = "Basic";
-                    fasilitas = "Alat gym";
-                    break;
-                case 2:
-                    jenisMembership = "Standard";
-                    fasilitas = "Alat gym dan kelas fitness";
-                    break;
-                case 3:
-                    jenisMembership = "Premium";
-                    fasilitas = "Alat gym, kelas fitness, dan personal trainer";
-                    break;
-                default:
-                    System.out.println("Pilihan tidak valid!");
-                    valid = false;
-            }
-
-            if (valid) {
-                System.out.println("\nPendaftaran berhasil!");
-                System.out.println("Nama: " + nama);
-                System.out.println("Membership: " + jenisMembership);
-                System.out.println("Fasilitas: " + fasilitas);
+            String jenis = getJenisMembership(pilihan);
+            if (jenis != null) {
+                String fasilitas = getFasilitas(pilihan);
+                tampilkanData(nama, jenis, fasilitas);
+            } else {
+                System.out.println("Pilihan tidak valid!");
             }
 
             System.out.print("\nDaftar lagi? (y/n): ");
