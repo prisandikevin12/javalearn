@@ -26,7 +26,9 @@ class MemberBasic extends MemberGym {
         super(nama, "Basic");
     }
 
-    void tampilkanFasilitasBasic() {
+    @Override
+    void tampilkanData() {
+        super.tampilkanData();
         System.out.println("Fasilitas: Alat gym");
     }
 }
@@ -36,7 +38,9 @@ class MemberStandard extends MemberGym {
         super(nama, "Standard");
     }
 
-    void tampilkanFasilitasStandard() {
+    @Override
+    void tampilkanData() {
+        super.tampilkanData();
         System.out.println("Fasilitas: Alat gym dan kelas fitness");
     }
 }
@@ -46,7 +50,9 @@ class MemberPremium extends MemberGym {
         super(nama, "Premium");
     }
 
-    void tampilkanFasilitasPremium() {
+    @Override
+    void tampilkanData() {
+        super.tampilkanData();
         System.out.println("Fasilitas: Alat gym, kelas fitness, dan personal trainer");
     }
 }

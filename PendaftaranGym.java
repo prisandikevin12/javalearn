@@ -15,25 +15,17 @@ public class PendaftaranGym {
             int pilihan = input.nextInt();
             input.nextLine();
 
+            MemberGym member = null;
+
             switch (pilihan) {
-                case 1:
-                    MemberBasic mb = new MemberBasic(nama);
-                    mb.tampilkanData();
-                    mb.tampilkanFasilitasBasic();
-                    break;
-                case 2:
-                    MemberStandard ms = new MemberStandard(nama);
-                    ms.tampilkanData();
-                    ms.tampilkanFasilitasStandard();
-                    break;
-                case 3:
-                    MemberPremium mp = new MemberPremium(nama);
-                    mp.tampilkanData();
-                    mp.tampilkanFasilitasPremium();
-                    break;
-                default:
-                    System.out.println("Pilihan tidak valid!");
+                case 1: member = new MemberBasic(nama); break;
+                case 2: member = new MemberStandard(nama); break;
+                case 3: member = new MemberPremium(nama); break;
+                default: System.out.println("Pilihan tidak valid!");
             }
+
+            if (member != null)
+                member.tampilkanData();
 
             System.out.print("\nDaftar lagi? (y/n): ");
             ulang = input.nextLine();
