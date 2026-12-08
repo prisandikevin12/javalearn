@@ -1,23 +1,19 @@
 public class MemberGym {
+    private static int totalMember = 0; // Static space di heap
     private String nama, jenisMembership;
 
     MemberGym(String nama, String jenisMembership) {
         this.nama = nama;
         this.jenisMembership = jenisMembership;
+        totalMember++;
     }
 
-    public String getNama() {
-        return nama;
-    }
+    public static int getTotalMember() { return totalMember; }
 
-    public String getJenisMembership() {
-        return jenisMembership;
-    }
+    public String getNama() { return nama; }
+    public String getJenisMembership() { return jenisMembership; }
 
-    public void setNama(String nama) {
-        this.nama = nama;
-    }
-
+    public void setNama(String nama) { this.nama = nama; }
     public void setJenisMembership(String jenis) {
         this.jenisMembership = jenis;
     }
