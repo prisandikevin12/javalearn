@@ -1,14 +1,10 @@
 public class MemberGym {
-    private static int totalMember = 0; // Static space di heap
     private String nama, jenisMembership;
 
     MemberGym(String nama, String jenisMembership) {
         this.nama = nama;
         this.jenisMembership = jenisMembership;
-        totalMember++;
     }
-
-    public static int getTotalMember() { return totalMember; }
 
     public String getNama() { return nama; }
     public String getJenisMembership() { return jenisMembership; }
@@ -22,5 +18,35 @@ public class MemberGym {
         System.out.println("\nPendaftaran berhasil!");
         System.out.println("Nama: " + nama);
         System.out.println("Membership: " + jenisMembership);
+    }
+}
+
+class MemberBasic extends MemberGym {
+    MemberBasic(String nama) {
+        super(nama, "Basic");
+    }
+
+    void tampilkanFasilitasBasic() {
+        System.out.println("Fasilitas: Alat gym");
+    }
+}
+
+class MemberStandard extends MemberGym {
+    MemberStandard(String nama) {
+        super(nama, "Standard");
+    }
+
+    void tampilkanFasilitasStandard() {
+        System.out.println("Fasilitas: Alat gym dan kelas fitness");
+    }
+}
+
+class MemberPremium extends MemberGym {
+    MemberPremium(String nama) {
+        super(nama, "Premium");
+    }
+
+    void tampilkanFasilitasPremium() {
+        System.out.println("Fasilitas: Alat gym, kelas fitness, dan personal trainer");
     }
 }
